@@ -173,6 +173,20 @@ The webhook container has access to the Docker socket to restart the monitored c
 
 The Flask development server is used for this prototype. A production deployment should use a production WSGI server, authentication, request validation, and additional security controls.
 
+## Project Screenshots
+
+### Grafana Home
+![Grafana Home](screenshots/grafana-home.png)
+
+### Grafana Node Exporter Dashboard
+![Node Exporter Dashboard](screenshots/grafana-node-exporter-dashboard.png)
+
+### Prometheus - Healthy Service
+![Prometheus Healthy](screenshots/prometheus-healthy.png)
+
+### Prometheus - Nginx Down Alert Firing
+![Prometheus Alert Firing](screenshots/prometheus-alert-firing.png)
+
 ## Learning Outcomes
 
 - Infrastructure monitoring with Prometheus
