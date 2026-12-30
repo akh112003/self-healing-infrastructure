@@ -91,7 +91,9 @@ self-healing-infrastructure/
 Clone the repository:
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+
+git clone https://github.com/akh112003/self-healing-infrastructure.git
+
 cd self-healing-infrastructure
 ```
 
