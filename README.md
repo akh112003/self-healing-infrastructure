@@ -10,41 +10,17 @@ The objective is to reduce manual intervention and demonstrate automated failure
 
 ## Architecture
 
-```text
-                 ┌─────────────────────┐
-                 │   Nginx Container   │
-                 │   Monitored App     │
-                 └──────────┬──────────┘
-                            │
-                     HTTP Health Probe
-                            │
-                 ┌──────────▼──────────┐
-                 │ Blackbox Exporter  │
-                 └──────────┬──────────┘
-                            │
-                 ┌──────────▼──────────┐
-                 │    Prometheus      │
-                 │ Monitoring & Rules │
-                 └──────────┬──────────┘
-                            │ NginxDown Alert
-                 ┌──────────▼──────────┐
-                 │   Alertmanager     │
-                 └──────────┬──────────┘
-                            │ Webhook
-                 ┌──────────▼──────────┐
-                 │ Python Flask       │
-                 │ Alert Webhook      │
-                 └──────────┬──────────┘
-                            │
-                 ┌──────────▼──────────┐
-                 │ Ansible Playbook   │
-                 │ Recovery Automation│
-                 └──────────┬──────────┘
-                            │
-                 ┌──────────▼──────────┐
-                 │ Docker Restart     │
-                 │ Nginx Recovery     │
-                 └────────────────────┘
+```mermaid
+flowchart TD
+    A["Nginx Container<br/>Monitored Application"] -->|HTTP Health Probe| B["Blackbox Exporter"]
+    B --> C["Prometheus<br/>Monitoring & Alert Rules"]
+    C -->|NginxDown Alert| D["Alertmanager"]
+    D -->|Webhook Notification| E["Python Flask<br/>Alert Webhook"]
+    E -->|Execute Playbook| F["Ansible<br/>Recovery Automation"]
+    F -->|Docker Restart| G["Nginx Container Recovery"]
+    G --> A
+    H["Node Exporter<br/>Host Metrics"] --> C
+    C --> I["Grafana<br/>Monitoring Dashboard"]
 ```
 
 ## Technologies Used
